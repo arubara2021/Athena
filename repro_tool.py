@@ -1,6 +1,6 @@
 import tiktoken
 
-file_path = r"C:\Users\arun0\Videos\research_agent\fix_context.txt"
+file_path = r"C:\Users\arun0\Videos\projects\research_agent\athena-code-context.txt"
 
 with open(file_path, "r", encoding="utf-8") as f:
     content = f.read()

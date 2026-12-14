@@ -1,0 +1,227 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 1365" width="1280" height="1365" role="img" aria-labelledby="ttl desc">
+  <title id="ttl">ATHENA eight-layer architecture</title>
+  <desc id="desc">Vertical stack of seven dependency layers with a Utilities side rail imported by every layer. An autonomous agent controller sits above the stack and invokes Core through a control channel. Solid arrows show data flow; dashed arrows show control and events.</desc>
+
+  <defs>
+    <filter id="card-shadow" x="-2%" y="-4%" width="104%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.06" />
+    </filter>
+    <marker id="arr-solid" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#475569" />
+    </marker>
+    <marker id="arr-dashed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#4f46e5" />
+    </marker>
+    <style>
+      text { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Courier New", monospace; }
+      .h-title { font-size: 23px; font-weight: 800; fill: #0f172a; letter-spacing: 0.4px; }
+      .h-sub { font-size: 12.5px; fill: #475569; }
+      .leg { font-size: 11.5px; fill: #475569; }
+      .leg-ctrl { font-size: 11.5px; font-weight: 600; fill: #4f46e5; }
+      .badge-txt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; letter-spacing: 0.4px; }
+      .lyr-title { font-size: 14px; font-weight: 700; fill: #0f172a; letter-spacing: 0.4px; }
+      .lyr-purpose { font-size: 11.5px; fill: #334155; }
+      .lyr-modules { font-size: 10.8px; fill: #1e293b; }
+      .agent-title { font-size: 14px; font-weight: 700; fill: #1e1b4b; letter-spacing: 0.4px; }
+      .agent-purpose { font-size: 11.5px; fill: #312e81; }
+      .agent-modules { font-size: 10.8px; fill: #1e1b4b; }
+      .rail-title { font-size: 13.5px; font-weight: 700; fill: #0f172a; letter-spacing: 0.4px; }
+      .rail-modules { font-size: 11px; fill: #1e293b; }
+      .rail-note { font-size: 10.5px; fill: #475569; font-style: italic; }
+      .footnote { font-size: 11.5px; fill: #475569; }
+
+      .band-interface { fill: #eff6ff; stroke: #3b82f6; stroke-width: 1.5; }
+      .band-core      { fill: #f5f3ff; stroke: #8b5cf6; stroke-width: 1.5; }
+      .band-ranking   { fill: #fdf2f8; stroke: #ec4899; stroke-width: 1.5; }
+      .band-llm       { fill: #eef2ff; stroke: #6366f1; stroke-width: 1.5; }
+      .band-search    { fill: #f0fdf4; stroke: #22c55e; stroke-width: 1.5; }
+      .band-clients   { fill: #f0fdfa; stroke: #14b8a6; stroke-width: 1.5; }
+      .band-storage   { fill: #fffbeb; stroke: #f59e0b; stroke-width: 1.5; }
+      .band-utilities { fill: #f8fafc; stroke: #64748b; stroke-width: 1.5; }
+      .band-agent     { fill: #eef2ff; stroke: #4f46e5; stroke-width: 1.8; }
+
+      .b-interface { fill: #2563eb; }
+      .b-core      { fill: #7c3aed; }
+      .b-ranking   { fill: #db2777; }
+      .b-llm       { fill: #4f46e5; }
+      .b-search    { fill: #16a34a; }
+      .b-clients   { fill: #0d9488; }
+      .b-storage   { fill: #d97706; }
+      .b-utilities { fill: #475569; }
+      .b-agent     { fill: #4f46e5; }
+
+      .arrow-solid  { fill: none; stroke: #475569; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+      .arrow-dashed { fill: none; stroke: #4f46e5; stroke-width: 1.6; stroke-dasharray: 6 4; stroke-linecap: round; stroke-linejoin: round; }
+      .rail-link    { fill: none; stroke: #94a3b8; stroke-width: 1.2; stroke-dasharray: 2 3; }
+    </style>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1280" height="1365" rx="14" fill="#ffffff" />
+  <rect x="1" y="1" width="1278" height="1363" rx="13" fill="none" stroke="#e2e8f0" stroke-width="1.5" />
+
+  
+  <text x="48" y="48" class="h-title">ATHENA · Eight-Layer Architecture</text>
+  <text x="48" y="70" class="h-sub">Deterministic pipeline beneath an autonomous controller · single machine · local filesystem</text>
+
+  
+  <rect x="48" y="88" width="1184" height="44" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" />
+  <line x1="68" y1="110" x2="122" y2="110" class="arrow-solid" marker-end="url(#arr-solid)" />
+  <text x="132" y="114" class="leg">data flow</text>
+  <line x1="216" y1="110" x2="270" y2="110" class="arrow-dashed" marker-end="url(#arr-dashed)" />
+  <text x="280" y="114" class="leg">control / events</text>
+  <line x1="396" y1="98" x2="396" y2="122" stroke="#cbd5e1" stroke-width="1" />
+  <text x="414" y="114" class="leg">Import rule: each layer depends only on the layer directly below it; Utilities is imported by every layer.</text>
+
+  
+  <g filter="url(#card-shadow)">
+    <rect x="76" y="156" width="910" height="136" rx="10" class="band-agent" />
+    <rect x="94" y="172" width="46" height="22" rx="5" class="b-agent" />
+    <text x="117" y="187" class="badge-txt">CTRL</text>
+    <text x="152" y="187" class="agent-title">AGENT CONTROLLER · control plane above the stack</text>
+    <text x="152" y="209" class="agent-purpose">Plans a research approach, invokes pipeline stages as registered tools, observes the result, reflects on quality,</text>
+    <text x="152" y="226" class="agent-purpose">and re-plans when the output is insufficient. Bounded by a token budget.</text>
+    <text x="94" y="252" class="agent-modules mono">agent/controller.py · agent/planner/ · agent/loop/ (think · act · observe · reflect) · agent/tools/ · agent/token/</text>
+    <text x="94" y="270" class="agent-modules mono">agent/memory/ · agent/reflection/ · RAG chat surface at rag/chat_engine.py (second controller over the local corpus)</text>
+  </g>
+
+  
+  <path d="M 112 292 V 314 H 56 V 523 H 72" class="arrow-dashed" marker-end="url(#arr-dashed)" />
+  <text x="124" y="318" class="leg-ctrl">invokes pipeline · receives events and reflections</text>
+
+  
+  <g filter="url(#card-shadow)">
+    <rect x="76" y="336" width="910" height="102" rx="10" class="band-interface" />
+    <rect x="94" y="352" width="36" height="22" rx="5" class="b-interface" />
+    <text x="112" y="367" class="badge-txt">L1</text>
+    <text x="142" y="367" class="lyr-title">INTERFACE</text>
+    <text x="142" y="388" class="lyr-purpose">Command parsing, flags, themes, rendering, progress display, interactive REPL.</text>
+    <text x="142" y="410" class="lyr-modules mono">main.py · cli/app.py · cli/commands.py · cli/search.py · cli/agent.py · cli/chat.py · cli/render.py · cli/theme.py</text>
+  </g>
+
+  
+  <line x1="531" y1="438" x2="531" y2="468" class="arrow-solid" marker-end="url(#arr-solid)" />
+
+  
+  <g filter="url(#card-shadow)">
+    <rect x="76" y="472" width="910" height="102" rx="10" class="band-core" />
+    <rect x="94" y="488" width="36" height="22" rx="5" class="b-core" />
+    <text x="112" y="503" class="badge-txt">L2</text>
+    <text x="142" y="503" class="lyr-title">CORE</text>
+    <text x="142" y="524" class="lyr-purpose">Pipeline orchestration, mutable run state, event bus, configuration loading, shared models and schemas.</text>
+    <text x="142" y="546" class="lyr-modules mono">pipeline.py · state.py · events.py · config.py · settings.py · models.py · schemas.py · ranking_config.py · domain_registry.py</text>
+  </g>
+
+  
+  <line x1="531" y1="574" x2="531" y2="604" class="arrow-solid" marker-end="url(#arr-solid)" />
+
+  
+  <g filter="url(#card-shadow)">
+    <rect x="76" y="608" width="910" height="102" rx="10" class="band-ranking" />
+    <rect x="94" y="624" width="36" height="22" rx="5" class="b-ranking" />
+    <text x="112" y="639" class="badge-txt">L3</text>
+    <text x="142" y="639" class="lyr-title">RANKING</text>
+    <text x="142" y="658" class="lyr-purpose">Heuristic scoring (eight dimensions), consensus ranking with judge fallback, difficulty classification, learning path construction.</text>
+    <text x="142" y="678" class="lyr-modules mono">scorer.py · difficulty_classifier.py · consensus_ranker.py · llm_ranker.py</text>
+    <text x="142" y="695" class="lyr-modules mono">source_summarizer.py · learning_path_builder.py · path_enhancer.py</text>
+  </g>
+
+  
+  <line x1="531" y1="710" x2="531" y2="740" class="arrow-solid" marker-end="url(#arr-solid)" />
+
+  
+  <g filter="url(#card-shadow)">
+    <rect x="76" y="744" width="910" height="102" rx="10" class="band-llm" />
+    <rect x="94" y="760" width="36" height="22" rx="5" class="b-llm" />
+    <text x="112" y="775" class="badge-txt">L4</text>
+    <text x="142" y="775" class="lyr-title">LLM</text>
+    <text x="142" y="796" class="lyr-purpose">Provider abstraction, task-based model routing, concurrent ensemble dispatch, aggregation, guardrails, parsing, prompt loading.</text>
+    <text x="142" y="818" class="lyr-modules mono">provider.py · router.py · ensemble.py · aggregator.py · guardrails.py · parser.py · prompts.py</text>
+  </g>
+
+  
+  <line x1="531" y1="846" x2="531" y2="876" class="arrow-solid" marker-end="url(#arr-solid)" />
+
+  
+  <g filter="url(#card-shadow)">
+    <rect x="76" y="880" width="910" height="102" rx="10" class="band-search" />
+    <rect x="94" y="896" width="36" height="22" rx="5" class="b-search" />
+    <text x="112" y="911" class="badge-txt">L5</text>
+    <text x="142" y="911" class="lyr-title">SEARCH</text>
+    <text x="142" y="930" class="lyr-purpose">Query understanding, expansion, concurrent fetching under a bounded semaphore, normalisation, deduplication, validation, relevance gates.</text>
+    <text x="142" y="950" class="lyr-modules mono">orchestrator.py · query_intelligence.py · query_expander.py · source_fetcher.py</text>
+    <text x="142" y="967" class="lyr-modules mono">normalizer.py · dedupe.py · validator.py · relevance.py</text>
+  </g>
+
+  
+  <line x1="531" y1="982" x2="531" y2="1012" class="arrow-solid" marker-end="url(#arr-solid)" />
+
+  
+  <g filter="url(#card-shadow)">
+    <rect x="76" y="1016" width="910" height="102" rx="10" class="band-clients" />
+    <rect x="94" y="1032" width="36" height="22" rx="5" class="b-clients" />
+    <text x="112" y="1047" class="badge-txt">L6</text>
+    <text x="142" y="1047" class="lyr-title">CLIENTS</text>
+    <text x="142" y="1066" class="lyr-purpose">Platform adapters. Shared rate limiting, retries with exponential backoff, response caching, and error translation;</text>
+    <text x="142" y="1083" class="lyr-purpose">per-platform request and response handling.</text>
+    <text x="142" y="1103" class="lyr-modules mono">base_client.py · 24 platform clients (academic, reference, educational, code, web)</text>
+  </g>
+
+  
+  <line x1="531" y1="1118" x2="531" y2="1148" class="arrow-solid" marker-end="url(#arr-solid)" />
+
+  
+  <g filter="url(#card-shadow)">
+    <rect x="76" y="1152" width="910" height="102" rx="10" class="band-storage" />
+    <rect x="94" y="1168" width="36" height="22" rx="5" class="b-storage" />
+    <text x="112" y="1183" class="badge-txt">L7</text>
+    <text x="142" y="1183" class="lyr-title">STORAGE</text>
+    <text x="142" y="1204" class="lyr-purpose">Four artifact writers (JSON, Markdown, HTML, SQLite) and the shared six-table run database with a self-healing schema.</text>
+    <text x="142" y="1226" class="lyr-modules mono">file_manager.py · json_writer.py · markdown_writer.py · html_writer.py · sqlite_store.py</text>
+  </g>
+
+  
+  <g filter="url(#card-shadow)">
+    <rect x="1016" y="336" width="216" height="918" rx="10" class="band-utilities" />
+    <rect x="1034" y="352" width="36" height="22" rx="5" class="b-utilities" />
+    <text x="1052" y="367" class="badge-txt">L8</text>
+    <text x="1082" y="367" class="rail-title">UTILITIES</text>
+    <text x="1034" y="394" class="rail-note">Imported by every layer</text>
+    <line x1="1034" y1="406" x2="1214" y2="406" stroke="#cbd5e1" stroke-width="1" />
+    <text x="1034" y="428" class="rail-modules mono">retry.py</text>
+    <text x="1034" y="450" class="rail-modules mono">rate_limiter.py</text>
+    <text x="1034" y="472" class="rail-modules mono">cache.py</text>
+    <text x="1034" y="494" class="rail-modules mono">hashing.py</text>
+    <text x="1034" y="516" class="rail-modules mono">text.py</text>
+    <text x="1034" y="538" class="rail-modules mono">url.py</text>
+    <text x="1034" y="560" class="rail-modules mono">validators.py</text>
+    <text x="1034" y="582" class="rail-modules mono">async_helpers.py</text>
+    <text x="1034" y="604" class="rail-modules mono">logger.py</text>
+    <text x="1034" y="626" class="rail-modules mono">platform_health.py</text>
+    <line x1="1034" y1="646" x2="1214" y2="646" stroke="#cbd5e1" stroke-width="1" />
+    <text x="1034" y="668" class="rail-note">No business logic.</text>
+    <text x="1034" y="685" class="rail-note">Standard-library imports</text>
+    <text x="1034" y="702" class="rail-note">only; the sole shared</text>
+    <text x="1034" y="719" class="rail-note">dependency of every</text>
+    <text x="1034" y="736" class="rail-note">other layer.</text>
+  </g>
+
+  
+  <line x1="986" y1="387" x2="1016" y2="387" class="rail-link" />
+  <line x1="986" y1="523" x2="1016" y2="523" class="rail-link" />
+  <line x1="986" y1="659" x2="1016" y2="659" class="rail-link" />
+  <line x1="986" y1="814" x2="1016" y2="814" class="rail-link" />
+  <line x1="986" y1="931" x2="1016" y2="931" class="rail-link" />
+  <line x1="986" y1="1067" x2="1016" y2="1067" class="rail-link" />
+  <line x1="986" y1="1203" x2="1016" y2="1203" class="rail-link" />
+
+  
+  <path d="M 986 782 H 1001 V 224 H 990" class="arrow-dashed" marker-end="url(#arr-dashed)" />
+  <text x="1016" y="228" class="leg-ctrl">token usage and control feedback</text>
+
+  
+  <line x1="48" y1="1282" x2="1232" y2="1282" stroke="#e2e8f0" stroke-width="1" />
+  <text x="48" y="1306" class="footnote">Layer order reflects dependency direction: each layer may import only the layer directly beneath it. The autonomous controller is not a layer;</text>
+  <text x="48" y="1325" class="footnote">it sits above the stack and communicates with Core through the tool registry and the event bus.</text>
+</svg>

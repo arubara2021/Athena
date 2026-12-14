@@ -1,0 +1,375 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1650" width="1200" height="1650" role="img" aria-labelledby="ttl desc">
+  <title id="ttl">ATHENA research pipeline</title>
+  <desc id="desc">Vertical stage flow from query understanding through persistence, with two gate markers, dotted fallback side paths, an optional RAG indexing branch, and output artifacts at the bottom.</desc>
+
+  <defs>
+    
+    <pattern id="dot-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#cbd5e1" opacity="0.45" />
+    </pattern>
+
+    
+    <filter id="card-shadow" x="-3%" y="-6%" width="106%" height="118%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.06" />
+    </filter>
+
+    
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#334155" />
+    </marker>
+    <marker id="arr-dashed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#c2410c" />
+    </marker>
+    <marker id="arr-optional" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#4f46e5" />
+    </marker>
+
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Courier New", monospace; }
+
+      .h-title { font-size: 23px; font-weight: 800; fill: #0f172a; letter-spacing: 0.3px; }
+      .h-sub   { font-size: 12.5px; fill: #475569; }
+      .leg     { font-size: 11.5px; fill: #334155; }
+
+      .lyr-title     { font-size: 13.5px; font-weight: 700; fill: #0f172a; }
+      .lyr-sub       { font-size: 10.8px; fill: #475569; }
+      .note          { font-size: 10.5px; fill: #475569; }
+      .note-strong   { font-size: 10.5px; fill: #9a3412; font-weight: 600; }
+      .stage-num     { font-size: 10px; font-weight: 700; fill: #ffffff; letter-spacing: 0.3px; }
+      .gate-title    { font-size: 12.5px; font-weight: 700; fill: #7c2d12; }
+      .persist-title { font-size: 13.5px; font-weight: 700; fill: #0f172a; }
+      .persist-item  { font-size: 11px; font-weight: 700; fill: #0f172a; }
+      .persist-path  { font-size: 9.5px; fill: #64748b; }
+      .footer        { font-size: 11px; fill: #64748b; }
+
+      /* Stage card surfaces */
+      .b-setup         { fill: #eff6ff; stroke: #2563eb; stroke-width: 1.5; }
+      .b-fetch         { fill: #ecfdf5; stroke: #16a34a; stroke-width: 1.5; }
+      .b-process       { fill: #fffbeb; stroke: #d97706; stroke-width: 1.5; }
+      .b-gate          { fill: #fff7ed; stroke: #ea580c; stroke-width: 1.8; }
+      .b-rank          { fill: #fdf2f8; stroke: #db2777; stroke-width: 1.5; }
+      .b-synth         { fill: #f5f3ff; stroke: #7c3aed; stroke-width: 1.5; }
+      .b-optional      { fill: #eef2ff; stroke: #4f46e5; stroke-width: 1.5; stroke-dasharray: 6 4; }
+      .b-persist       { fill: #f8fafc; stroke: #475569; stroke-width: 1.5; }
+      .b-persist-inner { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.2; }
+
+      /* Side callout cards */
+      .side-fallback   { fill: #fff7ed; stroke: #fdba74; stroke-width: 1.2; }
+      .side-check      { fill: #fffbeb; stroke: #fcd34d; stroke-width: 1.2; }
+      .side-rank       { fill: #fdf2f8; stroke: #f9a8d4; stroke-width: 1.2; }
+
+      /* Stage number badges */
+      .badge-setup    { fill: #1d4ed8; }
+      .badge-fetch    { fill: #15803d; }
+      .badge-process  { fill: #b45309; }
+      .badge-rank     { fill: #be185d; }
+      .badge-synth    { fill: #6d28d9; }
+      .badge-optional { fill: #4f46e5; }
+      .badge-persist  { fill: #334155; }
+
+      /* Connectors &amp; GitHub-safe CSS animations */
+      .arrow          { fill: none; stroke: #334155; stroke-width: 1.9; stroke-linecap: round; }
+      .flow-pulse     { fill: none; stroke: #38bdf8; stroke-width: 2; stroke-linecap: round; stroke-dasharray: 6 18; animation: flowDown 1.6s linear infinite; }
+      .arrow-dashed   { fill: none; stroke: #c2410c; stroke-width: 1.6; stroke-dasharray: 5 4; stroke-linecap: round; animation: dashMarch 1.4s linear infinite; }
+      .arrow-optional { fill: none; stroke: #4f46e5; stroke-width: 1.6; stroke-dasharray: 4 4; stroke-linecap: round; animation: dashMarch 1.6s linear infinite; }
+      .opt-border     { animation: dashMarch 2.4s linear infinite; }
+      .gate-pulse     { animation: gateGlow 3s ease-in-out infinite; }
+
+      @keyframes flowDown {
+        to { stroke-dashoffset: -24; }
+      }
+      @keyframes dashMarch {
+        to { stroke-dashoffset: -18; }
+      }
+      @keyframes gateGlow {
+        0%, 100% { stroke-opacity: 1; }
+        50%      { stroke-opacity: 0.55; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-pulse, .arrow-dashed, .arrow-optional, .opt-border, .gate-pulse {
+          animation: none;
+        }
+      }
+    </style>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1200" height="1650" rx="14" fill="#ffffff" />
+  <rect x="0" y="0" width="1200" height="1650" rx="14" fill="url(#dot-grid)" />
+  <rect x="1" y="1" width="1198" height="1648" rx="13" fill="none" stroke="#e2e8f0" stroke-width="1.5" />
+
+  
+  <text x="48" y="46" class="h-title">ATHENA · Research Pipeline</text>
+  <text x="48" y="68" class="h-sub">One deterministic pass from query understanding to persistence · every stage bounded · every stage has a fallback</text>
+
+  
+  <rect x="48" y="86" width="1104" height="44" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" />
+  <line x1="68" y1="108" x2="114" y2="108" class="arrow" marker-end="url(#arr)" />
+  <text x="124" y="112" class="leg">main flow</text>
+
+  <line x1="214" y1="108" x2="260" y2="108" class="arrow-dashed" marker-end="url(#arr-dashed)" />
+  <text x="270" y="112" class="leg">fallback path</text>
+
+  <line x1="374" y1="108" x2="420" y2="108" class="arrow-optional" marker-end="url(#arr-optional)" />
+  <text x="430" y="112" class="leg">optional / mode-gated</text>
+
+  <line x1="572" y1="96" x2="572" y2="120" stroke="#cbd5e1" stroke-width="1" />
+  <text x="590" y="112" class="leg">Two gate markers sit between heuristic scoring and consensus ranking.</text>
+
+  
+  <g filter="url(#card-shadow)">
+    <rect x="310" y="150" width="580" height="54" rx="8" class="b-setup" />
+    <rect x="322" y="159" width="28" height="17" rx="4" class="badge-setup" />
+    <text x="336" y="171" class="stage-num" text-anchor="middle">01</text>
+    <text x="360" y="171" class="lyr-title">Query Understanding and Expansion</text>
+    <text x="360" y="190" class="lyr-sub">Correct topic · extract concept and keywords · detect intent, level, level profile · expand queries</text>
+  </g>
+  <line x1="600" y1="204" x2="600" y2="222" class="arrow" marker-end="url(#arr)" />
+  <line x1="600" y1="204" x2="600" y2="218" class="flow-pulse" />
+
+  
+  <g filter="url(#card-shadow)">
+    <rect x="310" y="226" width="580" height="54" rx="8" class="b-setup" />
+    <rect x="322" y="235" width="28" height="17" rx="4" class="badge-setup" />
+    <text x="336" y="247" class="stage-num" text-anchor="middle">02</text>
+    <text x="360" y="247" class="lyr-title">Domain Selection</text>
+    <text x="360" y="266" class="lyr-sub">Resolve target domains to platform sets · augment with beginner platforms for beginner requests</text>
+  </g>
+  <line x1="600" y1="280" x2="600" y2="298" class="arrow" marker-end="url(#arr)" />
+  <line x1="600" y1="280" x2="600" y2="294" class="flow-pulse" />
+
+  
+  <g filter="url(#card-shadow)">
+    <rect x="310" y="302" width="580" height="82" rx="8" class="b-fetch" />
+    <rect x="322" y="311" width="28" height="17" rx="4" class="badge-fetch" />
+    <text x="336" y="323" class="stage-num" text-anchor="middle">03</text>
+    <text x="360" y="323" class="lyr-title">Source Fetching</text>
+    <text x="360" y="341" class="lyr-sub">Concurrent across selected platforms under a semaphore · per-request timeout by mode</text>
+    <text x="360" y="358" class="lyr-sub">Rate limits · retries with backoff · per-run response cache · client error isolation</text>
+    <text x="360" y="375" class="note-strong">Fallback chain: domain expansion → universal platforms → keyless fallback list</text>
+  </g>
+  
+  <g filter="url(#card-shadow)">
+    <rect x="48" y="302" width="224" height="82" rx="8" class="side-fallback" />
+    <rect x="48" y="312" width="4" height="62" rx="2" fill="#ea580c" />
+    <text x="64" y="322" class="note" font-weight="600">if sources &lt; mode min:</text>
+    <text x="64" y="339" class="note">domain expansion</text>
+    <text x="64" y="355" class="note">then universal platforms</text>
+    <text x="64" y="371" class="note">then keyless fallback</text>
+  </g>
+  <line x1="272" y1="343" x2="306" y2="343" class="arrow-dashed" marker-end="url(#arr-dashed)" />
+  <line x1="600" y1="384" x2="600" y2="402" class="arrow" marker-end="url(#arr)" />
+  <line x1="600" y1="384" x2="600" y2="398" class="flow-pulse" />
+
+  
+  <g filter="url(#card-shadow)">
+    <rect x="310" y="406" width="580" height="54" rx="8" class="b-process" />
+    <rect x="322" y="415" width="28" height="17" rx="4" class="badge-process" />
+    <text x="336" y="427" class="stage-num" text-anchor="middle">04</text>
+    <text x="360" y="427" class="lyr-title">Normalization</text>
+    <text x="360" y="446" class="lyr-sub">Clean title, abstract, URL · validate enums · dedupe authors · compute stable source_id</text>
+  </g>
+  <line x1="600" y1="460" x2="600" y2="478" class="arrow" marker-end="url(#arr)" />
+  <line x1="600" y1="460" x2="600" y2="474" class="flow-pulse" />
+
+  
+  <g filter="url(#card-shadow)">
+    <rect x="310" y="482" width="580" height="54" rx="8" class="b-process" />
+    <rect x="322" y="491" width="28" height="17" rx="4" class="badge-process" />
+    <text x="336" y="503" class="stage-num" text-anchor="middle">05</text>
+    <text x="360" y="503" class="lyr-title">Deduplication</text>
+    <text x="360" y="522" class="lyr-sub">arXiv ID → DOI → normalized title · fuzzy title within and across prefix buckets</text>
+  </g>
+  <line x1="600" y1="536" x2="600" y2="554" class="arrow" marker-end="url(#arr)" />
+  <line x1="600" y1="536" x2="600" y2="550" class="flow-pulse" />
+
+  
+  <g filter="url(#card-shadow)">
+    <rect x="310" y="558" width="580" height="54" rx="8" class="b-process" />
+    <rect x="322" y="567" width="28" height="17" rx="4" class="badge-process" />
+    <text x="336" y="579" class="stage-num" text-anchor="middle">06</text>
+    <text x="360" y="579" class="lyr-title">Difficulty Classification</text>
+    <text x="360" y="598" class="lyr-sub">Treatment + topic + metadata + platform prior · title promotion · distribution guard</text>
+  </g>
+  <line x1="600" y1="612" x2="600" y2="630" class="arrow" marker-end="url(#arr)" />
+  <line x1="600" y1="612" x2="600" y2="626" class="flow-pulse" />
+
+  
+  <g filter="url(#card-shadow)">
+    <rect x="310" y="634" width="580" height="72" rx="8" class="b-process" />
+    <rect x="322" y="643" width="28" height="17" rx="4" class="badge-process" />
+    <text x="336" y="655" class="stage-num" text-anchor="middle">07</text>
+    <text x="360" y="655" class="lyr-title">Validation</text>
+    <text x="360" y="674" class="lyr-sub">Structural checks · concept presence gate · title fingerprint gate · relevance threshold</text>
+    <text x="360" y="693" class="note-strong">Fallback chain: strict (0.30) → relaxed (0.12) → no-query pass</text>
+  </g>
+  
+  <g filter="url(#card-shadow)">
+    <rect x="928" y="634" width="224" height="72" rx="8" class="side-check" />
+    <rect x="1148" y="644" width="4" height="52" rx="2" fill="#d97706" />
+    <text x="942" y="655" class="note" font-weight="600">per-source checks:</text>
+    <text x="942" y="673" class="note">title, URL, year, enums</text>
+    <text x="942" y="691" class="note">relevance score ≥ threshold</text>
+  </g>
+  <line x1="890" y1="670" x2="924" y2="670" class="arrow-dashed" marker-end="url(#arr-dashed)" />
+  <line x1="600" y1="706" x2="600" y2="724" class="arrow" marker-end="url(#arr)" />
+  <line x1="600" y1="706" x2="600" y2="720" class="flow-pulse" />
+
+  
+  <g filter="url(#card-shadow)">
+    <rect x="310" y="728" width="580" height="54" rx="8" class="b-optional opt-border" />
+    <rect x="322" y="737" width="28" height="17" rx="4" class="badge-optional" />
+    <text x="336" y="749" class="stage-num" text-anchor="middle">08</text>
+    <text x="360" y="749" class="lyr-title">LLM Relevance Filter <tspan font-size="10.5" font-weight="500" fill="#4f46e5">(deep-mode gate)</tspan></text>
+    <text x="360" y="768" class="lyr-sub">Batch judge per source: yes / no / maybe · rescue below target count</text>
+  </g>
+  <line x1="600" y1="782" x2="600" y2="800" class="arrow-optional" marker-end="url(#arr-optional)" />
+
+  
+  <g filter="url(#card-shadow)">
+    <rect x="310" y="804" width="580" height="54" rx="8" class="b-process" />
+    <rect x="322" y="813" width="28" height="17" rx="4" class="badge-process" />
+    <text x="336" y="825" class="stage-num" text-anchor="middle">09</text>
+    <text x="360" y="825" class="lyr-title">Diversity Selection</text>
+    <text x="360" y="844" class="lyr-sub">Platform-balanced cut · beginner split when level_profile is beginner, mixed, or balanced</text>
+  </g>
+  <line x1="600" y1="858" x2="600" y2="876" class="arrow" marker-end="url(#arr)" />
+  <line x1="600" y1="858" x2="600" y2="872" class="flow-pulse" />
+
+  
+  <g filter="url(#card-shadow)">
+    <rect x="310" y="880" width="580" height="54" rx="8" class="b-rank" />
+    <rect x="322" y="889" width="28" height="17" rx="4" class="badge-rank" />
+    <text x="336" y="901" class="stage-num" text-anchor="middle">10</text>
+    <text x="360" y="901" class="lyr-title">Heuristic Scoring</text>
+    <text x="360" y="920" class="lyr-sub">Eight weighted dimensions + learner-alignment multiplier · always runs · never fails</text>
+  </g>
+  <line x1="442" y1="934" x2="442" y2="952" class="arrow" marker-end="url(#arr)" />
+  <line x1="758" y1="934" x2="758" y2="952" class="arrow" marker-end="url(#arr)" />
+
+  
+  <g filter="url(#card-shadow)">
+    <rect x="310" y="956" width="264" height="72" rx="8" class="b-gate gate-pulse" />
+    <text x="442" y="978" class="gate-title" text-anchor="middle">Gate A · Relevance</text>
+    <text x="442" y="997" class="lyr-sub" text-anchor="middle">proportional floor on relevance</text>
+    <text x="442" y="1014" class="lyr-sub" text-anchor="middle">rescue to 3 when below floor</text>
+
+    <rect x="626" y="956" width="264" height="72" rx="8" class="b-gate gate-pulse" />
+    <text x="758" y="978" class="gate-title" text-anchor="middle">Gate B · Topic Presence</text>
+    <text x="758" y="997" class="lyr-sub" text-anchor="middle">overlap + title-head position</text>
+    <text x="758" y="1014" class="lyr-sub" text-anchor="middle">rescue to 3 when below overlap</text>
+  </g>
+  <line x1="442" y1="1028" x2="442" y2="1046" class="arrow" marker-end="url(#arr)" />
+  <line x1="758" y1="1028" x2="758" y2="1046" class="arrow" marker-end="url(#arr)" />
+
+  
+  <g filter="url(#card-shadow)">
+    <rect x="310" y="1050" width="580" height="54" rx="8" class="b-rank" />
+    <rect x="322" y="1059" width="28" height="17" rx="4" class="badge-rank" />
+    <text x="336" y="1071" class="stage-num" text-anchor="middle">11</text>
+    <text x="360" y="1071" class="lyr-title">Consensus Ranking <tspan font-size="10.5" font-weight="500" fill="#be185d">(skipped in fast mode)</tspan></text>
+    <text x="360" y="1090" class="lyr-sub">Models vote · judge breaks ties · heuristic order if every model fails</text>
+  </g>
+  
+  <g filter="url(#card-shadow)">
+    <rect x="928" y="1050" width="224" height="54" rx="8" class="side-rank" />
+    <rect x="1148" y="1058" width="4" height="38" rx="2" fill="#db2777" />
+    <text x="942" y="1073" class="note" font-weight="600">on any failure:</text>
+    <text x="942" y="1090" class="note">heuristic order</text>
+  </g>
+  <line x1="890" y1="1077" x2="924" y2="1077" class="arrow-dashed" marker-end="url(#arr-dashed)" />
+  <line x1="600" y1="1104" x2="600" y2="1122" class="arrow" marker-end="url(#arr)" />
+  <line x1="600" y1="1104" x2="600" y2="1118" class="flow-pulse" />
+
+  
+  <g filter="url(#card-shadow)">
+    <rect x="310" y="1126" width="580" height="54" rx="8" class="b-rank" />
+    <rect x="322" y="1135" width="28" height="17" rx="4" class="badge-rank" />
+    <text x="336" y="1147" class="stage-num" text-anchor="middle">12</text>
+    <text x="360" y="1147" class="lyr-title">Quality Floor and Beginner Rescue</text>
+    <text x="360" y="1166" class="lyr-sub">Adaptive floor keeps at least 3 · add beginner sources back for beginner / mixed requests</text>
+  </g>
+  <line x1="442" y1="1180" x2="442" y2="1198" class="arrow" marker-end="url(#arr)" />
+  <line x1="758" y1="1180" x2="758" y2="1198" class="arrow" marker-end="url(#arr)" />
+
+  
+  <g filter="url(#card-shadow)">
+    <rect x="310" y="1202" width="264" height="72" rx="8" class="b-synth" />
+    <text x="442" y="1224" class="lyr-title" text-anchor="middle">Summarization</text>
+    <text x="442" y="1243" class="lyr-sub" text-anchor="middle">per-source summary + difficulty</text>
+    <text x="442" y="1260" class="lyr-sub" text-anchor="middle">+ key topics · capped by mode</text>
+
+    
+    <rect x="579" y="1217" width="42" height="42" rx="8" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.2" />
+    <text x="600" y="1235" class="note" text-anchor="middle" font-size="14" font-weight="700" fill="#6d28d9">‖</text>
+    <text x="600" y="1251" class="note" text-anchor="middle" font-size="9.5" font-weight="600" fill="#6d28d9">parallel</text>
+
+    <rect x="626" y="1202" width="264" height="72" rx="8" class="b-synth" />
+    <text x="758" y="1224" class="lyr-title" text-anchor="middle">Learning Path</text>
+    <text x="758" y="1243" class="lyr-sub" text-anchor="middle">ordered steps · objectives</text>
+    <text x="758" y="1260" class="lyr-sub" text-anchor="middle">resources · estimated time</text>
+  </g>
+  <line x1="442" y1="1274" x2="442" y2="1292" class="arrow" marker-end="url(#arr)" />
+  <line x1="758" y1="1274" x2="758" y2="1292" class="arrow" marker-end="url(#arr)" />
+
+  
+  <g filter="url(#card-shadow)">
+    <rect x="310" y="1296" width="580" height="54" rx="8" class="b-synth" />
+    <rect x="322" y="1305" width="28" height="17" rx="4" class="badge-synth" />
+    <text x="336" y="1317" class="stage-num" text-anchor="middle">13</text>
+    <text x="360" y="1317" class="lyr-title">Path Enhancement <tspan font-size="10.5" font-weight="500" fill="#6d28d9">(skipped in fast mode)</tspan></text>
+    <text x="360" y="1336" class="lyr-sub">Prerequisites · key concepts · suggested projects · per step</text>
+  </g>
+  <line x1="600" y1="1350" x2="600" y2="1368" class="arrow" marker-end="url(#arr)" />
+  <line x1="600" y1="1350" x2="600" y2="1364" class="flow-pulse" />
+
+  
+  <g filter="url(#card-shadow)">
+    <rect x="310" y="1372" width="580" height="54" rx="8" class="b-optional opt-border" />
+    <rect x="322" y="1381" width="28" height="17" rx="4" class="badge-optional" />
+    <text x="336" y="1393" class="stage-num" text-anchor="middle">14</text>
+    <text x="360" y="1393" class="lyr-title">RAG Indexing <tspan font-size="10.5" font-weight="500" fill="#4f46e5">(optional)</tspan></text>
+    <text x="360" y="1412" class="lyr-sub">Chunked embeddings · fallback to parent-only · fallback to skip</text>
+  </g>
+  <line x1="600" y1="1426" x2="600" y2="1444" class="arrow-optional" marker-end="url(#arr-optional)" />
+
+  
+  <g filter="url(#card-shadow)">
+    <rect x="310" y="1448" width="580" height="124" rx="8" class="b-persist" />
+    <rect x="322" y="1457" width="28" height="17" rx="4" class="badge-persist" />
+    <text x="336" y="1469" class="stage-num" text-anchor="middle">15</text>
+    <text x="360" y="1469" class="persist-title">Persistence</text>
+    <text x="360" y="1487" class="lyr-sub">Five artifacts per run · fixed order · JSON first, episode last</text>
+
+    <rect x="326" y="1500" width="102" height="58" rx="6" class="b-persist-inner" />
+    <rect x="326" y="1500" width="102" height="4" rx="2" fill="#2563eb" />
+    <text x="377" y="1526" class="persist-item" text-anchor="middle">1. JSON</text>
+    <text x="377" y="1544" class="persist-path mono" text-anchor="middle">output/json/</text>
+
+    <rect x="438" y="1500" width="102" height="58" rx="6" class="b-persist-inner" />
+    <rect x="438" y="1500" width="102" height="4" rx="2" fill="#16a34a" />
+    <text x="489" y="1526" class="persist-item" text-anchor="middle">2. Markdown</text>
+    <text x="489" y="1544" class="persist-path mono" text-anchor="middle">output/markdown/</text>
+
+    <rect x="550" y="1500" width="102" height="58" rx="6" class="b-persist-inner" />
+    <rect x="550" y="1500" width="102" height="4" rx="2" fill="#d97706" />
+    <text x="601" y="1526" class="persist-item" text-anchor="middle">3. HTML</text>
+    <text x="601" y="1544" class="persist-path mono" text-anchor="middle">output/reports/</text>
+
+    <rect x="662" y="1500" width="102" height="58" rx="6" class="b-persist-inner" />
+    <rect x="662" y="1500" width="102" height="4" rx="2" fill="#db2777" />
+    <text x="713" y="1526" class="persist-item" text-anchor="middle">4. SQLite</text>
+    <text x="713" y="1544" class="persist-path mono" text-anchor="middle">research_agent.db</text>
+
+    <rect x="774" y="1500" width="102" height="58" rx="6" class="b-persist-inner" />
+    <rect x="774" y="1500" width="102" height="4" rx="2" fill="#7c3aed" />
+    <text x="825" y="1526" class="persist-item" text-anchor="middle">5. Episode</text>
+    <text x="825" y="1544" class="persist-path mono" text-anchor="middle">agent_episodes</text>
+  </g>
+
+  
+  <line x1="48" y1="1590" x2="1152" y2="1590" stroke="#e2e8f0" stroke-width="1" />
+  <text x="48" y="1610" class="footer">Every stage catches its own errors. Two stages run in parallel (Summarization ‖ Learning Path) via asyncio.gather. Two gates sit between heuristic scoring and consensus ranking.</text>
+  <text x="48" y="1628" class="footer">Optional and mode-gated stages are drawn with a dashed border. Fallback side paths are drawn with a dashed stroke and the red arrowhead.</text>
+</svg>
